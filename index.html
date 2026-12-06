@@ -1,0 +1,283 @@
+function assess() {
+
+const suitable = document.getElementById('suitable').value;
+const immediateRisk = document.getElementById('immediateRisk').value;
+const relocationSite = document.getElementById('relocationSite').value;
+
+/* Conventional Upgrading Readiness */
+
+const landAcquisition = document.getElementById('landAcquisition').value;
+const townshipEstablishment = document.getElementById('townshipEstablishment').value;
+const subdivision = document.getElementById('subdivision').value;
+const fullServices = document.getElementById('fullServices').value;
+const formalStructures = document.getElementById('formalStructures').value;
+const formalTenure = document.getElementById('formalTenure').value;
+
+/* Constraints */
+
+const fundingConstraint = document.getElementById('fundingConstraint').value;
+const technicalConstraint = document.getElementById('technicalConstraint').value;
+const socialConstraint = document.getElementById('socialConstraint').value;
+const landConstraint = document.getElementById('landConstraint').value;
+
+/* Incremental Triggers */
+
+const titleDelay = document.getElementById('titleDelay').value;
+const communityDisruption = document.getElementById('communityDisruption').value;
+const largeScaleRelocation = document.getElementById('largeScaleRelocation').value;
+
+/* Interim Services Questions */
+
+const adminRecognition = document.getElementById('adminRecognition').value;
+const communityEngagement = document.getElementById('communityEngagement').value;
+const basicInfrastructure = document.getElementById('basicInfrastructure').value;
+const healthSafetyMeasures = document.getElementById('healthSafetyMeasures').value;
+const socialFacilities = document.getElementById('socialFacilities').value;
+
+const result = document.getElementById('result');
+
+let category = "";
+let pathway = "";
+let colour = "";
+let rationale = [];
+
+/* =========================================
+   STAGE 1
+   SITE SUITABILITY
+========================================= */
+
+if (suitable === "no") {
+
+    if (
+        immediateRisk === "yes" &&
+        relocationSite === "yes"
+    ) {
+
+        category = "Category C";
+        pathway = "Immediate Relocation";
+        colour = "relocate";
+
+        rationale.push(
+            "Site unsuitable for permanent settlement.",
+            "Serious health and safety risks identified.",
+            "Risks cannot be adequately mitigated.",
+            "Relocation site available."
+        );
+
+    } else {
+
+        category = "Category B2";
+        pathway = "Deferred Relocation with Interim Arrangements";
+        colour = "defer";
+
+        rationale.push(
+            "Site unsuitable for permanent settlement.",
+            "Immediate relocation not feasible.",
+            "Interim support required until relocation destination becomes available."
+        );
+
+    }
+
+}
+
+/* =========================================
+   STAGE 2
+   SUITABLE FOR DEVELOPMENT
+========================================= */
+
+else {
+
+    const conventionalReady =
+        landAcquisition === "yes" &&
+        townshipEstablishment === "yes" &&
+        subdivision === "yes" &&
+        fullServices === "yes" &&
+        formalStructures === "yes" &&
+        formalTenure === "yes";
+
+    const majorConstraint =
+        fundingConstraint === "yes" ||
+        technicalConstraint === "yes" ||
+        socialConstraint === "yes" ||
+        landConstraint === "yes";
+
+    const incrementalRequired =
+        titleDelay === "yes" ||
+        communityDisruption === "yes" ||
+        largeScaleRelocation === "yes";
+
+/* =========================================
+   CATEGORY A
+========================================= */
+
+    if (
+        conventionalReady &&
+        !majorConstraint &&
+        !incrementalRequired
+    ) {
+
+        category = "Category A";
+        pathway = "Conventional Full Upgrading";
+        colour = "upgrade";
+
+        rationale.push(
+            "Settlement suitable for permanent development.",
+            "Land acquisition feasible.",
+            "Township establishment feasible.",
+            "Subdivision feasible.",
+            "Full engineering services feasible.",
+            "Formal top structures achievable.",
+            "Formal tenure achievable.",
+            "No significant constraints identified."
+        );
+
+    }
+
+/* =========================================
+   B1 EXTENDED
+========================================= */
+
+    else if (incrementalRequired) {
+
+        category = "Category B1 Extended";
+        pathway = "Incremental Full Upgrading";
+        colour = "incremental";
+
+        rationale.push(
+            "Settlement suitable for permanent occupation.",
+            "Full upgrading constrained by funding, land or tenure issues.",
+            "Incremental development approach recommended."
+        );
+
+        if (communityDisruption === "yes")
+            rationale.push("Community impacts from full upgrading are significant.");
+
+        if (largeScaleRelocation === "yes")
+            rationale.push("Conventional upgrading would require excessive relocation.");
+
+        if (titleDelay === "yes")
+            rationale.push("Formal title delivery significantly delayed.");
+
+    }
+
+/* =========================================
+   B1
+========================================= */
+
+    else {
+
+        category = "Category B1";
+        pathway = "Interim Arrangements with Basic Services";
+        colour = "interim";
+
+        rationale.push(
+            "Settlement suitable for permanent development.",
+            "Full upgrading remains the long-term outcome.",
+            "Funding, technical or social constraints currently delay implementation."
+        );
+
+    }
+
+}
+
+/* =========================================
+   OUTPUT
+========================================= */
+
+let interventions = "";
+
+switch(pathway){
+
+case "Conventional Full Upgrading":
+
+interventions = `
+<ul>
+<li>Land acquisition</li>
+<li>Township establishment</li>
+<li>Subdivision approval</li>
+<li>Full municipal engineering services</li>
+<li>Formal housing delivery</li>
+<li>Title deed registration</li>
+<li>Formal tenure security</li>
+</ul>`;
+break;
+
+case "Interim Arrangements with Basic Services":
+
+interventions = `
+<ul>
+<li>Administrative recognition</li>
+<li>Community engagement</li>
+<li>Basic infrastructure services</li>
+<li>Road access</li>
+<li>Water and sanitation</li>
+<li>Health and safety measures</li>
+<li>Access to schools and clinics</li>
+<li>Preparation for formal upgrading</li>
+</ul>`;
+break;
+
+case "Incremental Full Upgrading":
+
+interventions = `
+<ul>
+<li>Participative planning</li>
+<li>Enumeration</li>
+<li>Settlement layouts</li>
+<li>Re-blocking</li>
+<li>Incremental services</li>
+<li>Incremental tenure</li>
+<li>Special planning zones</li>
+<li>Community-led consolidation</li>
+<li>Eventual formalisation</li>
+</ul>`;
+break;
+
+case "Deferred Relocation with Interim Arrangements":
+
+interventions = `
+<ul>
+<li>Administrative recognition</li>
+<li>Community engagement</li>
+<li>Limited basic services</li>
+<li>Emergency access routes</li>
+<li>Waste removal</li>
+<li>Fire protection measures</li>
+<li>Education access</li>
+<li>Healthcare access</li>
+<li>Relocation planning</li>
+</ul>`;
+break;
+
+case "Immediate Relocation":
+
+interventions = `
+<ul>
+<li>Rapid relocation planning</li>
+<li>Site preparation</li>
+<li>Relocation support</li>
+<li>Emergency housing arrangements</li>
+<li>Transfer to suitable settlement area</li>
+</ul>`;
+break;
+}
+
+result.style.display = "block";
+result.className = `result ${colour}`;
+
+result.innerHTML = `
+<h3>${pathway}</h3>
+
+<p><strong>NUSP Category:</strong> ${category}</p>
+
+<p><strong>Consultant Recommendation:</strong></p>
+
+<ul>
+${rationale.map(r => `<li>${r}</li>`).join("")}
+</ul>
+
+<h4>Recommended Development Pathway</h4>
+
+${interventions}
+`;
+}
